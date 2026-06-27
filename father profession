@@ -1,0 +1,145 @@
+class ConstructionChatbot:
+    def __init__(self):
+        self.company_info = {
+            "company": "M Nazir & Sons Construction",
+            "owner": "M Nazir",
+            "established": "2012",
+            "location": "Mailsi, Punjab, Pakistan",
+            "employees": 7,
+            "operator": 1,
+            "drivers": 6,
+            "monthly_salary_expense": 280000,
+            "other_expenses": 65000,
+            "diesel_consumption": "100 liters per day",
+            "excavator_rent": "PKR 8,000 - 12,000 per hour",
+            "dumpers": 3,
+            "tractors": 5,
+            "contact": "0327-1224133",
+            "email": "qasimgvance@gmail.com"
+        }
+
+        self.responses = {
+            "company": self.get_company_info,
+            "owner": self.get_owner_info,
+            "location": self.get_location,
+            "established": self.get_established,
+            "employees": self.get_employee_info,
+            "excavator": self.get_excavator_info,
+            "dumpers": self.get_dumpers_info,
+            "tractors": self.get_tractors_info,
+            "salary": self.get_salary_info,
+            "expenses": self.get_expenses_info,
+            "diesel": self.get_diesel_info,
+            "profit": self.get_profit_info,
+            "contact": self.get_contact_info,
+            "email": self.get_email_info,
+            "help": self.show_questions
+        }
+
+    def get_company_info(self):
+        return f"{self.company_info['company']} is a construction company established in {self.company_info['established']} in {self.company_info['location']}."
+
+    def get_owner_info(self):
+        return f"The owner of the company is Mr. {self.company_info['owner']}."
+
+    def get_location(self):
+        return f"The company is located in {self.company_info['location']}."
+
+    def get_established(self):
+        return f"The company was established in {self.company_info['established']}."
+
+    def get_employee_info(self):
+        return (
+            f"We have {self.company_info['employees']} employees "
+            f"including {self.company_info['operator']} operator and "
+            f"{self.company_info['drivers']} drivers."
+        )
+
+    def get_excavator_info(self):
+        return (
+            f"We have one excavator available for rent at "
+            f"{self.company_info['excavator_rent']}."
+        )
+
+    def get_dumpers_info(self):
+        return f"We own {self.company_info['dumpers']} dumpers."
+
+    def get_tractors_info(self):
+        return f"We own {self.company_info['tractors']} tractors."
+
+    def get_salary_info(self):
+        return (
+            f"Total monthly salaries of employees are approximately "
+            f"PKR {self.company_info['monthly_salary_expense']:,}."
+        )
+
+    def get_expenses_info(self):
+        return (
+            f"Other monthly expenses are approximately "
+            f"PKR {self.company_info['other_expenses']:,}."
+        )
+
+    def get_diesel_info(self):
+        return (
+            f"Daily diesel consumption is about "
+            f"{self.company_info['diesel_consumption']}."
+        )
+
+    def get_profit_info(self):
+        return (
+            "Company profit depends on project revenue, current diesel prices, "
+            "machine utilization, and operational expenses."
+        )
+
+    def get_contact_info(self):
+        return f"Contact Number: {self.company_info['contact']}"
+
+    def get_email_info(self):
+        return f"Email Address: {self.company_info['email']}"
+
+    def show_questions(self):
+        return """
+Available Questions:
+1. company
+2. owner
+3. location
+4. established
+5. employees
+6. excavator
+7. dumpers
+8. tractors
+9. salary
+10. expenses
+11. diesel
+12. profit
+13. contact
+14. email
+15. help
+"""
+
+    def chat(self, user_input):
+        key = user_input.lower().strip()
+        response_function = self.responses.get(
+            key,
+            lambda: "Sorry, I don't understand. Type 'help' to see available questions."
+        )
+        return response_function()
+
+# Main Program
+if __name__ == "__main__":
+    bot = ConstructionChatbot()
+
+    print("=" * 50)
+    print("Welcome to M Nazir & Sons Construction Chatbot")
+    print("Type 'help' to see available questions")
+    print("Type 'exit' to quit")
+    print("=" * 50)
+
+    while True:
+        user = input("\nYou: ")
+
+        if user.lower() == "exit":
+            print("Chatbot: Thank you for visiting M Nazir & Sons Construction.")
+            break
+
+        print("Chatbot:", bot.chat(user))
